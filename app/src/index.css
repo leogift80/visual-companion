@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: #FAF6F0;
+  color: #2D2A26;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Disable text selection / callouts so Jo can tap freely without iOS popups. */
+* {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* …but allow it where a guardian actually types. */
+input, textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+@layer components {
+  /* One big, calm, primary action button used across the kid-facing screens. */
+  .btn-big {
+    @apply select-none rounded-xl2 font-extrabold text-white shadow-card
+           transition-transform active:scale-95;
+    background-image: linear-gradient(160deg, #6FB3B8 0%, #4F9298 100%);
+  }
+}

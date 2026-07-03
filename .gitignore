@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.DS_Store
+
+# Secrets — never commit
+app/.env
+app/.env.local
+relay/.dev.vars
+relay/.wrangler/
+
+# Build caches
+app/node_modules/.tmp/
+*.log
+
+# Local editor / Claude Code tooling
+.claude/
+
+# TypeScript incremental build artifacts
+*.tsbuildinfo
