@@ -6,6 +6,10 @@ import './index.css'
 import { seedIfEmpty } from './db/seed'
 import { ensure3DPrintingSample } from './db/samples'
 
+// Ask the browser to never evict our storage without user consent. Granted
+// silently for installed PWAs; harmless no-op where unsupported.
+navigator.storage?.persist?.().catch(() => {})
+
 // Seed demo + sample activities on first run, then mount. Seeding failure must
 // never block the app from loading.
 seedIfEmpty()

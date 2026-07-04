@@ -2,6 +2,18 @@
 
 A picture-first, installable web app (PWA) that walks someone through daily activities **one photo at a time**. Built for people who do best with images over text — children, people on the autism spectrum, anyone who benefits from a visual schedule. Runs **fully offline** on an iPad (or any device) once installed. Free and open source.
 
+## Just want to use it? (no tech skills needed)
+
+The app is free to use at:
+
+**https://visual-companion.pages.dev**
+
+1. Open that link — **iPhone/iPad: use Safari · Android: use Chrome · Computer: use Chrome or Edge**
+2. Install it: iPhone/iPad → Share button → **Add to Home Screen**. Android/Computer → tap **Install** when offered (or the install icon in the address bar)
+3. Open it from the new icon. That's it — it now works completely offline, forever.
+
+Your activities, photos, and audio stay **on your device only** — nothing is ever uploaded anywhere. Two habits keep your content safe: always open it from the installed icon, and once you've built your activities, do Guardian → 💾 Backup → **Export** and keep that file somewhere safe (it restores everything on any device).
+
 Two parts, **deliberately separate lifespans**:
 
 - **The task app** — runs untended for years: no server, no account, no subscription, fully offline. This is the core.
