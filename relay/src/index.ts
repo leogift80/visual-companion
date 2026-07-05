@@ -25,6 +25,17 @@ export default {
 
     if (request.method === 'OPTIONS') return new Response(null, { headers: cors(allowed) })
 
+    // Server-side origin check. CORS headers only advise browsers; this actually
+    // rejects mismatched callers so a leaked Worker URL can't be used from other
+    // sites. (A non-browser caller can still fake an Origin header — the spend
+    // cap on the API account and Cloudflare rate limiting are the backstops.)
+    if (allowed !== '*' && request.method === 'POST') {
+      const origin = request.headers.get('Origin')
+      if (origin !== allowed) {
+        return new Response(JSON.stringify({ error: 'forbidden' }), { status: 403, headers })
+      }
+    }
+
     // Health check — hit this in a browser to confirm the relay is up and that
     // the API key secret is set. Needs no key, returns no secrets.
     if (request.method === 'GET')
@@ -72,7 +83,7 @@ export default {
       })
 
       if (!res.ok) {
-        const detail = await res.text()
+        const detail = (await res.text()).slice(0, 300)
         return new Response(JSON.stringify({ error: 'upstream', detail }), { status: 502, headers })
       }
 
